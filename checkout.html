@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - SwiftShop</title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9fafb;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9fafb;
+    }
+    .quantity-btn {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e5e7eb;
+      background-color: #f9fafb;
+      cursor: pointer;
+      user-select: none;
+    }
+    .quantity-input {
+      width: 50px;
+      text-align: center;
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+      border-left: none;
+      border-right: none;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- Navigation -->
+<nav class="bg-white shadow-md fixed w-full z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16 items-center">
+      <div class="flex items-center">
+        <a href="index.html" class="text-2xl font-bold text-indigo-600">SwiftShop</a>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="index.html" class="text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+        <a href="shop.html" class="text-gray-700 hover:text-indigo-600 font-medium">Shop</a>
+        <a href="cart.html" class="text-gray-700 hover:text-indigo-600 font-medium">Cart</a>
+        <a href="about.html" class="text-gray-700 hover:text-indigo-600 font-medium">About</a>
+
+        <!-- Cart Icon -->
+        <a href="cart.html" class="relative p-2">
+          <i data-feather="shopping-cart" class="text-gray-700"></i>
+          <span id="cart-badge" class="absolute top-0 right-0 bg-indigo-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex md:hidden items-center">
+        <a href="cart.html" class="relative p-2 mr-4">
+          <i data-feather="shopping-cart" class="text-gray-700"></i>
+          <span id="cart-badge-mobile" class="absolute top-0 right-0 bg-indigo-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+        </a>
+        <button id="menu-btn">
+          <i data-feather="menu" class="text-gray-700"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden bg-white shadow-md w-full px-4 pb-4">
+    <a href="index.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+    <a href="shop.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Shop</a>
+    <a href="cart.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Cart</a>
+    <a href="about.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">About</a>
+  </div>
+</nav>
+
+  <!-- Checkout Form -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12">
+    <h1 class="text-3xl font-bold text-gray-900 mb-6">Checkout</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <!-- Customer Info -->
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4">Shipping Information</h2>
+        <form id="checkout-form" class="space-y-4">
+          <div>
+            <label class="block text-gray-700 mb-1">Full Name</label>
+            <input type="text" required class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block text-gray-700 mb-1">Address</label>
+            <input type="text" required class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block text-gray-700 mb-1">Phone</label>
+            <input type="tel" required class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block text-gray-700 mb-1">Email</label>
+            <input type="email" required class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg font-medium transition">
+            Place Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="bg-white p-6 rounded-xl shadow-md h-fit">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4">Order Summary</h2>
+        <ul id="order-items" class="space-y-3 mb-4"></ul>
+        <div class="flex justify-between text-gray-700 mb-2">
+          <span>Subtotal</span>
+          <span id="subtotal">$0.00</span>
+        </div>
+        <div class="flex justify-between text-gray-700 mb-2">
+          <span>Shipping</span>
+          <span id="shipping">$0.00</span>
+        </div>
+        <div class="flex justify-between text-gray-900 font-semibold text-lg">
+          <span>Total</span>
+          <span id="total">$0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation Message -->
+    <div id="confirmation" class="hidden mt-8 bg-green-100 border border-green-300 text-green-800 px-6 py-4 rounded-lg text-center text-lg font-medium">
+      🎉 Thank you! Your order has been placed successfully.
+    </div>
+  </div>
+
+  <script>
+    feather.replace();
+    
+      // Cart badge sync
+  function updateCartBadge() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const badge = document.getElementById('cart-badge');
+    const badgeMobile = document.getElementById('cart-badge-mobile');
+    if (badge) badge.innerText = cart.length;
+    if (badgeMobile) badgeMobile.innerText = cart.length;
+  }
+  updateCartBadge();
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    mobileMenu.classList.toggle('hidden');
+  });
+  document.addEventListener('click', (e) => {
+    if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+      mobileMenu.classList.add('hidden');
+    }
+  });
+
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const orderList = document.getElementById("order-items");
+    const subtotalEl = document.getElementById("subtotal");
+    const shippingEl = document.getElementById("shipping");
+    const totalEl = document.getElementById("total");
+    const cartBadge = document.getElementById("cart-count");
+    const checkoutForm = document.getElementById("checkout-form");
+    const confirmation = document.getElementById("confirmation");
+
+    function renderSummary() {
+      orderList.innerHTML = "";
+      let subtotal = 0;
+
+      cart.forEach(item => {
+        const price = parseFloat(item.price.replace(/[^0-9.]/g, "")) || 0;
+        const qty = item.qty || 1;
+        subtotal += price * qty;
+
+        const li = document.createElement("li");
+        li.className = "flex justify-between text-gray-700";
+        li.innerHTML = `
+          <span>${item.name} (x${qty})</span>
+          <span>$${(price * qty).toFixed(2)}</span>
+        `;
+        orderList.appendChild(li);
+      });
+
+      const shipping = cart.length > 0 ? 5.0 : 0;
+      subtotalEl.innerText = `$${subtotal.toFixed(2)}`;
+      shippingEl.innerText = `$${shipping.toFixed(2)}`;
+      totalEl.innerText = `$${(subtotal + shipping).toFixed(2)}`;
+      cartBadge.innerText = cart.length;
+    }
+
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      confirmation.classList.remove("hidden");
+      // Clear cart
+      localStorage.removeItem("cart");
+      cart = [];
+      renderSummary();
+      checkoutForm.reset();
+    });
+
+    renderSummary();
+  </script>
+</body>
+</html>

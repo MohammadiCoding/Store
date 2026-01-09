@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - SwiftShop</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9fafb;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- Navigation -->
+<nav class="bg-white shadow-md fixed w-full z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+            <div class="flex items-center">
+                <a href="index.html" class="text-2xl font-bold text-indigo-600">SwiftShop</a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+                <a href="shop.html" class="text-gray-700 hover:text-indigo-600 font-medium">Shop</a>
+                <a href="cart.html" class="text-gray-700 hover:text-indigo-600 font-medium">Cart</a>
+                <a href="about.html" class="text-gray-700 hover:text-indigo-600 font-medium">About</a>
+
+                <!-- Desktop Search -->
+                <div class="relative">
+                    <input type="text" placeholder="Search products..." class="pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                    <i data-feather="search" class="absolute left-3 top-2.5 text-gray-400"></i>
+                </div>
+
+                <!-- Cart Icon -->
+                <a href="cart.html" class="relative p-2">
+                    <i data-feather="shopping-cart" class="text-gray-700"></i>
+                    <span id="cart-badge" class="absolute top-0 right-0 bg-indigo-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="flex md:hidden items-center">
+                <a href="cart.html" class="relative p-2 mr-4">
+                    <i data-feather="shopping-cart" class="text-gray-700"></i>
+                    <span id="cart-badge-mobile" class="absolute top-0 right-0 bg-indigo-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </a>
+                <button id="menu-btn">
+                    <i data-feather="menu" class="text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white shadow-md w-full px-4 pb-4">
+        <a href="index.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+        <a href="shop.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Shop</a>
+        <a href="cart.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Cart</a>
+        <a href="about.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">About</a>
+
+        <!-- Mobile Search -->
+        <div class="relative mt-2">
+            <input type="text" placeholder="Search products..." class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+            <i data-feather="search" class="absolute left-3 top-2.5 text-gray-400"></i>
+        </div>
+    </div>
+</nav>
+
+
+
+
+<!-- Breadcrumb -->
+<div class="pt-20 pb-6 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="index.html" class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-indigo-600">
+                        <i data-feather="home" class="mr-2 w-4 h-4"></i> Home
+                    </a>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <i data-feather="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                        <span class="ml-1 text-sm font-medium text-gray-500 md:ml-2">Shop</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col md:flex-row gap-8">
+
+        <!-- Filters Sidebar -->
+        <div class="w-full md:w-1/4">
+            <div class="bg-white p-6 rounded-xl shadow-md mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Categories</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-indigo-600 font-medium flex justify-between"><span>All Products</span> <span>(120)</span></a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-indigo-600 flex justify-between"><span>Electronics</span> <span>(32)</span></a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-indigo-600 flex justify-between"><span>Clothing</span> <span>(45)</span></a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-indigo-600 flex justify-between"><span>Home & Garden</span> <span>(28)</span></a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-indigo-600 flex justify-between"><span>Beauty</span> <span>(15)</span></a></li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Price Range</h3>
+                <div class="mb-4">
+                    <input type="range" min="0" max="1000" value="500" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                </div>
+                <div class="flex justify-between text-sm text-gray-600">
+                    <span>$0</span>
+                    <span>$500</span>
+                    <span>$1000</span>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Brands</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-600 hover:text-indigo-600 flex items-center"><input type="checkbox" class="mr-2"> Apple</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-indigo-600 flex items-center"><input type="checkbox" class="mr-2"> Samsung</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-indigo-600 flex items-center"><input type="checkbox" class="mr-2"> Nike</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-indigo-600 flex items-center"><input type="checkbox" class="mr-2"> Adidas</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-indigo-600 flex items-center"><input type="checkbox" class="mr-2"> Sony</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="w-full md:w-3/4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">All Products</h2>
+                <div class="flex items-center">
+                    <span class="mr-2 text-gray-600">Sort by:</span>
+                    <select class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option>Featured</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Top Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <div class="relative">
+                        <img src="http://static.photos/technology/320x240/10" alt="Smartphone" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Sale</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Latest Smartphone</h3>
+                        <p class="text-gray-600 text-sm mb-2">High-performance device with advanced features</p>
+                        <div class="flex items-center mt-2">
+                            <span class="text-gray-500 line-through mr-2">$899.99</span>
+                            <span class="text-indigo-600 font-bold">$699.99</span>
+                        </div>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(128)</span>
+                        </div>
+                        <button class="add-to-cart w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                        <button class="info-btn w-full mt-2 bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 rounded-lg transition duration-300">
+                            Info
+                        </button>
+                    </div>
+                </div>
+            
+                <!-- Product 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <img src="http://static.photos/clothing/320x240/11" alt="Designer Jacket" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Designer Jacket</h3>
+                        <p class="text-gray-600 text-sm mb-2">Premium winter jacket for all occasions</p>
+                        <div class="flex items-center mt-2">
+                            <span class="text-indigo-600 font-bold">$129.99</span>
+                        </div>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(96)</span>
+                        </div>
+                        <button class="add-to-cart w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                        <button class="info-btn w-full mt-2 bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 rounded-lg transition duration-300">
+                            Info
+                        </button>
+                    </div>
+                </div>
+            
+                <!-- Product 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <img src="http://static.photos/home/320x240/12" alt="Coffee Maker" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Smart Coffee Maker</h3>
+                        <p class="text-gray-600 text-sm mb-2">Programmable coffee machine with timer</p>
+                        <div class="flex items-center mt-2">
+                            <span class="text-indigo-600 font-bold">$89.99</span>
+                        </div>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star-half" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(74)</span>
+                        </div>
+                        <button class="add-to-cart w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                        <button class="info-btn w-full mt-2 bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 rounded-lg transition duration-300">
+                            Info
+                        </button>
+                    </div>
+                </div>
+            
+                <!-- Product 4 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <div class="relative">
+                        <img src="http://static.photos/beauty/320x240/13" alt="Skincare Bundle" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">New</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Premium Skincare Bundle</h3>
+                        <p class="text-gray-600 text-sm mb-2">Complete skincare routine package</p>
+                        <div class="flex items-center mt-2">
+                            <span class="text-indigo-600 font-bold">$59.99</span>
+                        </div>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(42)</span>
+                        </div>
+                        <button class="add-to-cart w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                        <button class="info-btn w-full mt-2 bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 rounded-lg transition duration-300">
+                            Info
+                        </button>
+                    </div>
+                </div>
+            
+                <!-- Product 5 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <img src="http://static.photos/technology/320x240/14" alt="Wireless Earbuds" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Wireless Earbuds Pro</h3>
+                        <p class="text-gray-600 text-sm mb-2">Noise-cancelling true wireless earbuds</p>
+                        <div class="flex items-center mt-2">
+                            <span class="text-indigo-600 font-bold">$149.99</span>
+                        </div>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(215)</span>
+                        </div>
+                        <button class="add-to-cart w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                        <button class="info-btn w-full mt-2 bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 rounded-lg transition duration-300">
+                            Info
+                        </button>
+                    </div>
+                </div>
+            
+                <!-- Product 6 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <img src="http://static.photos/home/320x240/15" alt="Desk Lamp" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Modern Desk Lamp</h3>
+                        <p class="text-gray-600 text-sm mb-2">Adjustable LED desk lamp with USB ports</p>
+                        <div class="flex items-center mt-2">
+                            <span class="text-indigo-600 font-bold">$39.99</span>
+                        </div>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(63)</span>
+                        </div>
+                        <button class="add-to-cart w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                        <button class="info-btn w-full mt-2 bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 rounded-lg transition duration-300">
+                            Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            
+
+            <!-- Pagination -->
+            <div class="mt-12 flex justify-center">
+                <nav class="inline-flex rounded-md shadow">
+                    <a href="#" class="px-3 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">Previous</a>
+                    <a href="#" class="px-3 py-2 border-t border-b border-gray-300 bg-white text-sm font-medium text-indigo-600 hover:bg-gray-50">1</a>
+                    <a href="#" class="px-3 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">2</a>
+                    <a href="#" class="px-3 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">3</a>
+                    <a href="#" class="px-3 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">Next</a>
+                </nav>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white pt-16 pb-8 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div>
+                <h3 class="text-2xl font-bold text-indigo-400 mb-4">SwiftShop</h3>
+                <p class="text-gray-400 mb-4">Your one-stop destination for all your shopping needs. Quality products, fast delivery.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-feather="facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-feather="twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-feather="instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-feather="linkedin"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                    <li><a href="shop.html" class="text-gray-400 hover:text-white">Shop</a></li>
+                    <li><a href="cart.html" class="text-gray-400 hover:text-white">Cart</a></li>
+                    <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Categories</h4>
+                <ul class="space-y-2">
+                    <li><a href="shop.html" class="text-gray-400 hover:text-white">Electronics</a></li>
+                    <li><a href="shop.html" class="text-gray-400 hover:text-white">Clothing</a></li>
+                    <li><a href="shop.html" class="text-gray-400 hover:text-white">Home & Garden</a></li>
+                    <li><a href="shop.html" class="text-gray-400 hover:text-white">Beauty</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Contact Us</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li class="flex items-start">
+                        <i data-feather="map-pin" class="mr-2 mt-1"></i>
+                        <span>123 Commerce St, San Francisco, CA 94103</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i data-feather="phone" class="mr-2"></i>
+                        <span>(123) 456-7890</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i data-feather="mail" class="mr-2"></i>
+                        <span>info@swiftshop.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+            <p>&copy; 2023 SwiftShop. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Initialize AOS animations
+    AOS.init({ duration: 800, easing: 'ease-in-out' });
+
+    // Initialize feather icons
+    feather.replace();
+
+    // ---------------------------
+    // Cart Badge Update
+    // ---------------------------
+    function updateCartBadge() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const badge = document.getElementById('cart-badge');
+        const badgeMobile = document.getElementById('cart-badge-mobile');
+        if(badge) badge.innerText = cart.length;
+        if(badgeMobile) badgeMobile.innerText = cart.length;
+    }
+    updateCartBadge();
+
+    // ---------------------------
+    // Add to Cart Buttons
+    // ---------------------------
+    const addToCartButtons = document.querySelectorAll(".add-to-cart");
+    addToCartButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const productCard = btn.closest(".bg-white");
+            const name = productCard.querySelector("h3").innerText;
+            const desc = productCard.querySelector("p").innerText;
+            const price = productCard.querySelector(".text-indigo-600").innerText;
+            const img = productCard.querySelector("img").src;
+
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push({ name, desc, price, img });
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            updateCartBadge();
+            alert(`${name} added to cart!`);
+        });
+    });
+
+    // ---------------------------
+    // Info Buttons
+    // ---------------------------
+    const infoButtons = document.querySelectorAll(".info-btn");
+    infoButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const productCard = btn.closest(".bg-white");
+            const name = productCard.querySelector("h3").innerText;
+            const desc = productCard.querySelector("p").innerText;
+            const price = productCard.querySelector(".text-indigo-600").innerText;
+            const img = productCard.querySelector("img").src;
+
+            const product = { name, desc, price, img };
+            localStorage.setItem("selectedProduct", JSON.stringify(product));
+
+            window.location.href = "info.html";
+        });
+    });
+
+    // ---------------------------
+    // Mobile Menu Toggle
+    // ---------------------------
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+            mobileMenu.classList.add('hidden');
+        }
+    });
+</script>
+
+
+
+
+
+  
+  
+    
+<!-- Product Info Modal -->
+<div id="info-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-xl shadow-lg max-w-lg w-full p-6 relative">
+      <button id="close-modal" class="absolute top-3 right-3 text-gray-500 hover:text-gray-800">
+        <i data-feather="x"></i>
+      </button>
+      <img id="modal-img" src="" alt="Product" class="w-full h-64 object-cover rounded-md mb-4">
+      <h3 id="modal-name" class="text-2xl font-bold text-gray-900"></h3>
+      <p id="modal-desc" class="text-gray-600 mt-2"></p>
+      <p id="modal-price" class="text-indigo-600 font-bold mt-4 text-xl"></p>
+    </div>
+  </div>
+  
+</body>
+</html>
